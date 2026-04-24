@@ -1,0 +1,42 @@
+name: Simple CI pipeline
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+    contents: read
+    packages: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Run a simple command
+        run: echo "This is my first pipeline run"
+ghcr.io/${{ github.actor }}/devops_demo:v1 .
+      - name: step1
+        run: echo "this is my step1"
+
+      - name: step2
+        run: echo "this is my step2"
+
+      - name: pipeline break
+        run: echo "pipeline fixed"
+
+      - name: Build Docker image
+        run: docker build -t devops .
+
+      - name: login to ghcr
+        run: echo "${{ secrets.GHCR_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      - name: build a docker image
+        run: docker build -t ghcr.io/${{ github.actor }}/devops_demo:v1 .
+
+      - name: docker push
+        run: docker push ghcr.io/${{ github.actor }}/devops_demo:v1
