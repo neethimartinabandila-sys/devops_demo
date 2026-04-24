@@ -10,8 +10,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-    contents: read
-    packages: write
+      contents: read
+      packages: write
 
     steps:
       - name: Checkout repository
@@ -19,7 +19,7 @@ jobs:
 
       - name: Run a simple command
         run: echo "This is my first pipeline run"
-ghcr.io/${{ github.actor }}/devops_demo:v1 .
+
       - name: step1
         run: echo "this is my step1"
 
